@@ -1,4 +1,4 @@
-package BaiTapMOOC.Box;
+package BaiTapKhac.Box;
 
 public class OneItemBox extends Box {
     private Item box; // Box chứa một món

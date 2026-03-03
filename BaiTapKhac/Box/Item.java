@@ -1,4 +1,4 @@
-package BaiTapMOOC.Box;
+package BaiTapKhac.Box;
 import java.util.Objects;
 
 public class Item {
