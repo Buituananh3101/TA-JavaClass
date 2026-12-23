@@ -51,10 +51,10 @@ public class Main {
         int n = 10; 
         for (int i = 0; i < n; i++) {
             int chon = rd.nextInt(4);
-            if      (chon == 0) a.add(new Diem(rd.nextDouble(10), rd.nextDouble(10)));
-            else if (chon == 1) a.add(new hinhTron(new Diem(rd.nextDouble(10), rd.nextDouble(10)), rd.nextDouble(5)));
-            else if (chon == 2) a.add(new hinhChuNhat(rd.nextDouble(10), rd.nextDouble(10), new Diem(rd.nextDouble(10), rd.nextDouble(10))));
-            else                a.add(new duongThang(rd.nextDouble(5), new Diem(rd.nextDouble(10), rd.nextDouble(10)), new Diem(rd.nextDouble(10), rd.nextDouble(10))));   
+            if      (chon == 0) a.add(new Point(rd.nextDouble(10), rd.nextDouble(10)));
+            else if (chon == 1) a.add(new HT(new Point(rd.nextDouble(10), rd.nextDouble(10)), rd.nextDouble(5)));
+            else if (chon == 2) a.add(new HCN(rd.nextDouble(10), rd.nextDouble(10), new Point(rd.nextDouble(10), rd.nextDouble(10))));
+            else                a.add(new Line(rd.nextDouble(5), new Point(rd.nextDouble(10), rd.nextDouble(10)), new Point(rd.nextDouble(10), rd.nextDouble(10))));   
         }
         a.forEach(x->System.out.println(x));
 

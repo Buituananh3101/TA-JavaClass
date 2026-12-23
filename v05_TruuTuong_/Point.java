@@ -1,12 +1,12 @@
 package v05_TruuTuong_;
 
-public class Diem implements iShape{
-    private double x,y;
+public class Point implements iShape{
+    public double x,y;
 
-    public Diem() {
+    public Point() {
     }
 
-    public Diem(double x, double y) {
+    public Point(double x, double y) {
         this.x = x;
         this.y = y;
     }
@@ -33,21 +33,37 @@ public class Diem implements iShape{
     }
 
     @Override //chú ý chỗ override này
-    public Diem moveNew(double dx, double dy) {
-        return new Diem(this.x+dx,this.y+dy);
+    public Point moveNew(double dx, double dy) {
+        return new Point(this.x+dx,this.y+dy);
     }
     
     @Override
     public iShape zoom(double ratio) {
-        return new Diem(this.x * ratio, this.y * ratio);
+        return new Point(this.x * ratio, this.y * ratio);
     }
 
     // @Override // ko phải override, ko để ở interface
-    public double dis(Diem s) {
+    public double dis(Point s) {
         return Math.sqrt(Math.pow(this.x - s.x, 2) + Math.pow(this.y - s.y, 2));
     }
 
-   
-    
-    
+    @Override
+    public double kCDen(Point p) {
+        return this.dis(p);
+    }
+
+    @Override
+    public Point getTam() {
+        return this;
+    }
+
+    @Override
+    public iShape zoomDuaVaoTam(Point p, double ratio) {
+        return this;
+    }
+
+    @Override
+    public iShape xoay(Point p, double angle) {
+        return this;
+    }
 }

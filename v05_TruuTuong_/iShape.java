@@ -10,7 +10,11 @@ public interface iShape {
     
     public iShape zoom(double ratio); 
 
-    // ko phải override, ko để trong interface
-    // public double dis(iShape s);
-    
+    public double kCDen(Point p);
+
+    public Point getTam();
+
+    public iShape zoomDuaVaoTam(Point p, double r);
+
+    public iShape xoay(Point p, double r);
 }

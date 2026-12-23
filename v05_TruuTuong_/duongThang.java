@@ -1,41 +1,58 @@
 package v05_TruuTuong_;
 
-public class duongThang implements iShape{
-    private double weight;
-    private Diem a,b;
-    public duongThang() {
+public class DuongThang {
+    private double a;
+    private double b;
+
+    public DuongThang() {
+        this.a = 0;
+        this.b = 0;
     }
-    public duongThang(double weight, Diem a, Diem b) {
-        this.weight = weight;
+
+    public DuongThang(double a, double b) {
         this.a = a;
         this.b = b;
     }
-    @Override
-    public String toString() {
-        return String.format("duongThang [weight=%.2f, a=%s, b=%s]", weight, a.toString(), b.toString());
-    }
-    @Override
-    public double area() {
-        return 0;
-    }
-    @Override
-    public double perimeter() {
-        return weight;
-    }
-    @Override
-    public void moveSelf(double dx, double dy) {
-        a.moveSelf(dx, dy);
-        b.moveSelf(dx, dy);
-    }
-    @Override
-    public iShape moveNew(double dx, double dy) {
-        return new duongThang(weight,a.moveNew(dx, dy),b.moveNew(dx, dy));
-    }
-    
-    @Override
-    public iShape zoom(double ratio) {
-        return new duongThang(weight * ratio, (Diem)a.zoom(ratio), (Diem)b.zoom(ratio));
+
+    public double getA() {
+        return a;
     }
 
+    public void setA(double a) {
+        this.a = a;
+    }
+
+    public double getB() {
+        return b;
+    }
+
+    public void setB(double b) {
+        this.b = b;
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "DuongThang [a=" + a + ", b=" + b + "]";
+    }
+
+    // b) 
+    public double tinhKhoangCachDenO() {
+        return Math.abs(b) / Math.sqrt(a * a + 1);
+    }
+
+    public boolean kiemTraDiem(double x, double y) {
+        return y == a * x + b;
+    }
+
+    public double tinhKhoangCachDenDiem(double x, double y) {
+        return Math.abs(a * x - y + b) / Math.sqrt(a * a + 1);
+    }
+
+    public double kCDen(Point p) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'kCDen'");
+    }
     
 }

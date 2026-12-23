@@ -1,16 +1,16 @@
 package v05_TruuTuong_;
 
-public class hinhTron implements iShape {
-    private Diem i;
+public class HT implements iShape {
+    private Point i;
     private Double r;
 
     
-    public hinhTron(Diem i, Double r) {
+    public HT(Point i, Double r) {
         this.i = i;
         this.r = r;
     }
     
-    public hinhTron() {
+    public HT() {
     }
     
 
@@ -33,13 +33,30 @@ public class hinhTron implements iShape {
     }
     @Override
     public iShape moveNew(double dx, double dy) {
-        return new hinhTron(i.moveNew(dx, dy), r);
+        return new HT(i.moveNew(dx, dy), r);
     }
     
     @Override
     public iShape zoom(double ratio) {
-        return new hinhTron((Diem) i.zoom(ratio), r * ratio);
+        return new HT((Point) i.zoom(ratio), r * ratio);
+    }
+    @Override
+    public double kCDen(Point p) {
+        return this.i.dis(p);
     }
 
-    
+    @Override
+    public Point getTam() {
+        return this.i;
+    }
+
+    @Override
+    public iShape zoomDuaVaoTam(Point p, double t) {
+        return new HT(this.i, r * t);
+    }
+
+    @Override
+    public iShape xoay(Point p, double t) {
+        return new HT(this.i, r * t);
+    }
 }

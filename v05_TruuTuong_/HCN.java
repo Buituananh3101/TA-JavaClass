@@ -1,11 +1,12 @@
 package v05_TruuTuong_;
 // thi giữa kì có phần này interface
-public class hinhChuNhat implements iShape {
+public class HCN implements iShape {
     private double cd,cr;
-    private Diem tam;
-    public hinhChuNhat() {
+    private Point tam;
+
+    public HCN() {
     }
-    public hinhChuNhat(double cd, double cr, Diem tam) {
+    public HCN(double cd, double cr, Point tam) {
         this.cd = cd;
         this.cr = cr;
         this.tam = tam;
@@ -29,15 +30,33 @@ public class hinhChuNhat implements iShape {
     }
     @Override
     public iShape moveNew(double dx, double dy) {
-        return new hinhChuNhat(cd, cr,tam.moveNew(dx, dy));
+        return new HCN(cd, cr,tam.moveNew(dx, dy));
     }
     
     @Override
     public iShape zoom(double ratio) {
-        return new hinhChuNhat(cd * ratio, cr * ratio, (Diem) tam.zoom(ratio));
+        return new HCN(cd * ratio, cr * ratio, (Point) tam.zoom(ratio));
     }
 
-    public double dis(hinhChuNhat s){
+    public double dis(HCN s){
         return this.tam.dis(s.tam);
+    }
+    @Override
+    public double kCDen(Point p) {
+        return this.tam.dis(p);
+    }
+    @Override
+    public Point getTam() {
+        return this.tam;
+    }
+
+    @Override
+    public iShape zoomDuaVaoTam(Point p, double r) {
+        return new HCN(cd * r, cr * r, this.tam);
+    }
+
+    @Override
+    public iShape xoay(Point p, double r) {
+        return new HCN(cd, cr, this.tam);
     }
 }
